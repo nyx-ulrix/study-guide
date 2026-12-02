@@ -11,7 +11,7 @@ A [Claude Code](https://claude.com/claude-code) skill that turns a folder of lec
 - a built-in Claude tutor that reads the course text, critiques your current work and answers briefly;
 - an optional Node server to host it behind a password, sync progress across devices and take itself down on a set date.
 
-It grew out of **Neuron Quest**, built for a neural-networks module, and the template is that game with the course PDFs' text and slide images removed.
+It grew out of **Neuron Quest**, built for a neural-networks module, and the template is that game with the course PDFs' text removed. It keeps the few cropped diagrams its questions can't be answered without.
 
 ## Layout
 
@@ -48,4 +48,4 @@ and checks it in a browser. Open the HTML file directly, or serve the folder (`p
 
 ## Don't commit course files
 
-Lecture PDFs, slide images and any game with an embedded syllabus stay out of this repo (see `.gitignore`). Build games inside your course folder, not here.
+Lecture PDFs and any game with an embedded syllabus (the extracted PDF text) stay out of this repo (see `.gitignore`). Cropped screenshots that a question needs are fine and are embedded in the game. Build games inside your course folder, not here.

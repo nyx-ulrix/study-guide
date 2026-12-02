@@ -4,7 +4,6 @@
 *.pptx
 *.doc
 *.docx
-figures/
 # built games and server test copies
 skill/server/index.html
 *-Minigame.html

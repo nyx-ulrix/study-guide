@@ -7,10 +7,10 @@ description: Turn a folder of lecture notes and tutorials (PDF, slides) into a s
 
 Builds a one-file HTML study game from a course folder, the way Neuron Quest was built for CEG2003 (Lectures 3–10, Tutorials 7–10). Everything the owner asked for over that build is folded in below, so the first version already has it.
 
-Source and history: public repo nyx-ulrix/study-guide, cloned at `C:\Users\malco\Github\study-guide` (this skill folder is a junction to its `skill/`). Improvements to the engine, checklist or pitfalls go there; see its CLAUDE.md. Never commit course PDFs, slide images or a game with an embedded syllabus to it.
+Source and history: public repo nyx-ulrix/study-guide, cloned at `C:\Users\malco\Github\study-guide` (this skill folder is a junction to its `skill/`). Improvements to the engine, checklist or pitfalls go there; see its CLAUDE.md. Never commit course PDFs or a game with an embedded syllabus to it; cropped screenshots that questions need are fine.
 
 Bundled files (this skill's folder):
-- `template/game-template.html`: the full Neuron Quest game with its syllabus and figures stripped. Reuse its **engine** and replace its **content**.
+- `template/game-template.html`: the full Neuron Quest game with its syllabus text stripped. It keeps the 4 cropped screenshots its questions need (`FIG`). Reuse its **engine** and replace its **content**.
 - `scripts/build_syllabus.py`: embeds the PDFs' text (for the AI tutor) and the `figures/` images into the game.
 - `server/`: optional Node server (no dependencies) for hosting: site password, 400-day session, progress sync to a Deployer MariaDB, Claude proxy with a server-held key, automatic takedown date. `node test.js` checks it.
 
@@ -31,7 +31,7 @@ One tab per topic cluster, in course order, plus: 🏁 Start (what's covered and
 - **Wrong answers explain themselves.** Each draggable item has a `why`: what it actually is and why it doesn't belong where it was dropped. Never just "wrong".
 - **A guide that never gives the answer.** A "🧭 Guide: what am I looking at?" box per level (`GUIDES`): what's on screen, plus a hint ladder (`Give me a hint (0/3)`) that nudges towards the method. Wrong-answer messages for typed numbers say *why it could be wrong* (including "an earlier value may be wrong") without printing the number.
 - **📋 Key concepts in plain words.** A two-column table, Concept | Simple explanation, per level (`CONCEPTS`). The same table style is used by the AI tutor.
-- **Every tutorial question appears** with its full question text (not just "Tut 8 Q4"), its diagram right there (`figure('t8q4', caption)`) and a model answer in a collapsed `model(title, html)`. Show the specs the student needs (e.g. a network-building challenge shows the question and the required layers).
+- **Every tutorial question appears** with its full question text (not just "Tut 8 Q4"), its diagram right there (`figure('t8q4', caption)`) and a model answer in a collapsed `model(title, html)`. **Keep every screenshot a question needs** (the given diagram, network, image or plot) in the game, also when publishing; only the PDFs themselves and the extracted syllabus text stay private. Show the specs the student needs (e.g. a network-building challenge shows the question and the required layers).
 - **Explain the why, not only the how.** Each worked step gets a 💡 plain-English "why" line, using the student's own numbers where possible (e.g. "negative because ŷ < y: the prediction is too low").
 - **Illustrations wherever a picture explains it:** network diagrams (`drawNet`) plus the same network as a **table** (`netTables`), computational graphs with forward (blue) and backward (red) arrows (`chainSvg`), curve plots with the current point and tangent (`plot`), sliding-window grids for convolution/pooling, to-scale pipelines. Hand-written inline SVG in the game's colours; no image libraries.
 - **Formulas in LaTeX** (KaTeX via the global `tex(src, display)`) with the LaTeX source shown under key formulas, plus a searchable Formulas tab. Show the full equation, also with the student's numbers substituted.

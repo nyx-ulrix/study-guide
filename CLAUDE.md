@@ -4,7 +4,8 @@ This repo is the source of the `lecture-study-game` Claude Code skill. `~/.claud
 
 ## Rules for this repo
 
-- **Public repo. Never commit school material:** no PDFs/slides/handouts, no `figures/` crops of slides, no game HTML with a filled `<script id="syllabus">` or a non-empty `FIG`. The template must keep `(filled by scripts/build_syllabus.py)` and `const FIG={};`. Check before every commit: `git diff --cached --stat` and grep for `data:image`.
+- **Public repo. Never commit the school's files:** no PDFs/slides/handouts, and no game HTML with a filled `<script id="syllabus">` (the extracted PDF text). The template must keep `(filled by scripts/build_syllabus.py)`. Check before every commit: `git diff --cached --stat`.
+- **Screenshots that questions need are kept** (owner's call, 2026-12-02): cropped figures a question can't be answered without (e.g. `t8q4`, `l8-slide9`) stay embedded in the template's `FIG`. Only crops of the figure itself, never whole pages or decorative slides; every `FIG` key must be used by a `figure(...)`/`QFIG` call.
 - No secrets: no API keys, passwords, Deployer keys or project ids, no personal email.
 - Real games are built in the course folder (e.g. `Downloads/<course>/`), not here. The full Neuron Quest lives in the private repo nyx-ulrix/neuron-quest.
 
