@@ -1,0 +1,16 @@
+# course material never goes in this public repo
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+figures/
+# built games and server test copies
+skill/server/index.html
+*-Minigame.html
+# tooling
+node_modules/
+.env
+deployer-*.json
+graphify-out/
+.claude/settings.local.json

@@ -1,0 +1,12 @@
+{
+  "name": "neuron-quest",
+  "private": true,
+  "description": "Study game server: site password, progress sync and a Claude tutor proxy",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
